@@ -29,16 +29,16 @@ build:
 # at fetch time.
 tools:
   repo: "tamatebako/tebako"
-  release: "v2.8.76"
+  release: "v2.8.87"
   sha256:
-    linux-gnu-x86_64: "6712f110f332236c49acfa0c21899860f5c1c8b8859fa7b8e4158e45a96479fb"
-    linux-gnu-arm64: "b56d417f12d82f346b8000307b46dc33a2ccc7036baf1d57b37d01b5905d2a25"
-    linux-musl-x86_64: "93a5a329e6e236f33ca4aa7bad6dba3920c21e4bd3ec06ee94ca25218cc45cc0"
-    linux-musl-arm64: "3309aec4389ed97ee0025b3f625471cb00697660ed70f5646fe6b14e88e1a574"
-    macos-arm64: "ed0fbc63ae3b352be06bc92088b827c15ac701be23dad29b0d63588d0babc5a2"
-    macos-x86_64: "fadcd0aa96e04123245cbab672ca876440292f194030a1c8254b3b77de518a4f"
-    windows-ucrt64: "0f522a26e4df880ef4171ebbf42b70eff64b35f3d95fb33ca1d574b0654bdf3f"
-    windows-ucrt-arm64: "bd98b5c5d9ef3a7b3e22f0bfd30b71d35d1bf5338eb53af4b5ec61cfce9e1222"
+    linux-gnu-x86_64: "30bf19d50a3985551ce55816ac530d24800d4d08ce4baac50550b93dd137dfa7"
+    linux-gnu-arm64: "27e4c16762c1d15cc1edfb9c1cf0edf52aa761ce3c51d03f3cc032e22cb39574"
+    linux-musl-x86_64: "8fbe44c4daf492f017a30112636e6de8be20b09e108f61aff486a9d0089ad782"
+    linux-musl-arm64: "b6591fb106293cf505f93a56a2fb34c7856b03d249eca9ce476c2691f26f1bbf"
+    macos-arm64: "75e54a53f88456dde008c7d9cf64e626897b89c64bf1b3c0e4466b6274377d60"
+    macos-x86_64: "c8dd68434362efde62b1d5d55820b74cfb0fa4081d1d7734f68f86946c6fc12e"
+    windows-ucrt64: "8bb8234de3ae7a9d8b1781114956166fbba3baddd2b8d92b4f780090c4722391"
+    windows-ucrt-arm64: "713d5d86e6dbcbb6f529ff31f6af380fee0fb18ddc495bdec4554411a1a6d35c"
 
 platforms:
   - x86_64-linux-gnu
