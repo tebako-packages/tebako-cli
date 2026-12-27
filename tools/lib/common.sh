@@ -97,8 +97,9 @@ fetch_verified() {
 # download_tfs DESTDIR REPO RELEASE TRIPLET EXPECTED_SHA256
 # Downloads tfs-<version>-<infix>[.exe] from the tamatebako/tebako
 # release as tfs[.exe]. The recipe pin (tools.sha256.<infix>) is the
-# trust anchor AND is cross-checked against the release's own SHA256SUMS
-# (both anchored — the same rule the workflow pin checks follow).
+# trust anchor AND is cross-checked against the release's own
+# write-once <asset>.sha256 sidecar (the aggregate SHA256SUMS monolith
+# is retired, tamatebako/tebako#1323).
 download_tfs() {
   local destdir="$1" repo="$2" release="$3" triplet="$4" want="$5"
   local infix asset base sums got exe
@@ -109,11 +110,11 @@ download_tfs() {
   sums="${destdir}/SHA256SUMS.${release}"
   mkdir -p "$destdir"
   if [ ! -f "$sums" ]; then
-    fetch "${base}/SHA256SUMS" "$sums"
+    fetch "${base}/${asset}.sha256" "$sums"
   fi
   got="$(awk -v a="$asset" '$2 == a {print $1}' "$sums")"
   if [ "$got" != "$want" ]; then
-    echo "download_tfs: pin mismatch for $asset: recipe=$want release=${got:-ABSENT}" >&2
+    echo "download_tfs: pin mismatch for $asset: recipe=$want sidecar=${got:-ABSENT}" >&2
     return 1
   fi
   fetch_verified "${base}/${asset}" "$want" "${destdir}/tfs${exe}"

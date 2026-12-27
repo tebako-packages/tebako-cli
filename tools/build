@@ -56,14 +56,14 @@ TFS_PIN="$("$HERE/recipe_query" "$RECIPE" tools.sha256."$(asset_infix "$IMAGER_P
 # apart and the fetch verified 2.8.73 bytes against 2.8.74's digest.
 download_tfs "$OUT/tools" "tamatebako/tebako" "$TOOLS_REL" "$IMAGER_PLAT" "$TFS_PIN"
 
-# --- fetch + verify the CLI binary against the release's own SHA256SUMS --
+# --- fetch + verify the CLI binary against the release's own .sha256 sidecar --
 EXE="$(exe_suffix_for "$PLATFORM")"
 INFIX="$(asset_infix "$PLATFORM")"
 CLI_ASSET="tebako-${UP_VER}-${INFIX}${EXE}"
-SUMS="$OUT/tools/SHA256SUMS"
-[ -f "$SUMS" ] || fetch "https://github.com/${UP_REPO}/releases/download/${UP_REL}/SHA256SUMS" "$SUMS"
+SUMS="$OUT/tools/${CLI_ASSET}.sha256"
+[ -f "$SUMS" ] || fetch "https://github.com/${UP_REPO}/releases/download/${UP_REL}/${CLI_ASSET}.sha256" "$SUMS"
 CLI_SHA="$(awk -v a="$CLI_ASSET" '$2 == a {print $1}' "$SUMS")"
-[ -n "$CLI_SHA" ] || { echo "build: the release's SHA256SUMS carries no $CLI_ASSET" >&2; exit 1; }
+[ -n "$CLI_SHA" ] || { echo "build: the release's $CLI_ASSET.sha256 sidecar carries no digest" >&2; exit 1; }
 
 CLI_BIN="$OUT/tools/$CLI_ASSET"
 fetch_verified "https://github.com/${UP_REPO}/releases/download/${UP_REL}/${CLI_ASSET}" "$CLI_SHA" "$CLI_BIN"
